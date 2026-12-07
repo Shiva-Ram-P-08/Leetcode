@@ -9,10 +9,9 @@ class Solution {
             if(check)
             {
                 num.append(ch);
-                if(i + 1 < s.length())
+                if(i == s.length() - 1 || i + 1 < s.length())
                 {
-                    char ch1 = s.charAt(i + 1);
-                    if(ch1 == ' ' || (ch1 >= 'a' && ch1 <= 'z'))
+                    if(i == s.length()  - 1|| (s.charAt(i + 1) == ' ' || (s.charAt(i + 1) >= 'a' && s.charAt(i + 1) <= 'z')))
                     {
                         int j = res.length() - 1;
                         int val = (Integer.parseInt(String.valueOf(num))) % 26;
@@ -33,15 +32,6 @@ class Solution {
             else if(ch == ' ' || (ch >= 'a' && ch <= 'z'))
                 res.append(ch);
             
-        }
-        int j = res.length() - 1;
-        int val = (Integer.parseInt(String.valueOf(num))) % 26;
-        while(j >= 0 && res.charAt(j) != ' ')
-        {
-            char ch2 = res.charAt(j);
-            char ch3 = (char)('a' + (ch2 - 'a' - val + 26) % 26);
-            res.setCharAt(j, ch3);
-            j--;
         }
         return res.toString();
     }
