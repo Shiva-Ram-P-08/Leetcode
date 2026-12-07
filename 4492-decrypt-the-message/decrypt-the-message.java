@@ -1,38 +1,20 @@
 class Solution {
     public String decryptMessage(String s) {
         StringBuilder res = new StringBuilder();
-        StringBuilder num = new StringBuilder();
-        boolean check = false;
-        for(int i = 0; i < s.length(); i++)
+        String arr[] = s.split(" ");
+        for(int i = 0; i < arr.length; i++)
         {
-            char ch = s.charAt(i);
-            if(check)
+            StringBuilder sb = new StringBuilder();
+            String part[] = arr[i].split("#");
+            int val = Integer.parseInt(part[1]) % 26;
+            for(int j = 0; j < part[0].length(); j++)
             {
-                num.append(ch);
-                if(i == s.length() - 1 || i + 1 < s.length())
-                {
-                    if(i == s.length()  - 1|| (s.charAt(i + 1) == ' ' || (s.charAt(i + 1) >= 'a' && s.charAt(i + 1) <= 'z')))
-                    {
-                        int j = res.length() - 1;
-                        int val = (Integer.parseInt(String.valueOf(num))) % 26;
-                        while(j >= 0 && res.charAt(j) != ' ')
-                        {
-                            char ch2 = res.charAt(j);
-                            char ch3 = (char)('a' + (ch2 - 'a' - val + 26) % 26);
-                            res.setCharAt(j, ch3);
-                            j--;
-                        }
-                        num.setLength(0);
-                        check = false;
-                    }
-                }
+                char ch = part[0].charAt(j);
+                sb.append((char)('a' + (ch - 'a' - val + 26) % 26));
             }
-            else if(ch == '#')
-                check = true;
-            else if(ch == ' ' || (ch >= 'a' && ch <= 'z'))
-                res.append(ch);
-            
+            res.append(sb.toString());
+            res.append(" ");
         }
-        return res.toString();
+        return res.toString().trim();
     }
 }
